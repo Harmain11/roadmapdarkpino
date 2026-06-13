@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Dark Pino</title>
+
+  <link rel="icon" type="image/png" href="/assets/favicon/image.webp" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            title: ["Playfair Display", "serif"],
+            body: ["Inter", "sans-serif"],
+          },
+
+          colors: {
+            gold: "#e6c88c",
+            darkred: "#6b1d18",
+            darkred2: "#8c2a22",
+          },
+
+          backgroundImage: {
+            hero: "linear-gradient(90deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.05) 100%), url('/assets/header/bgheader.webp')",
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="font-body text-white bg-black">
+  <!-- NAVBAR -->
+  <nav
+    class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur border-b border-[#7a5a2b] bg-[url('/assets/section/background/bg1.jpg')] bg-cover bg-center">
+    <div class="max-w-[1500px] mx-auto px-6 sm:px-8 lg:px-10 h-[70px] flex items-center justify-between">
+      <!-- MENU LEFT -->
+      <div class="hidden md:flex space-x-10 text-[14px] tracking-widest text-[#d4b06a] font-serif">
+        <a href="#restaurant-program"
+          class="relative hover:text-yellow-600 transition after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-yellow-600 after:transition-all hover:after:w-full">PROGRAM</a>
+        <a href="#dark-pino-menu"
+          class="relative hover:text-yellow-600 transition after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-yellow-600 after:transition-all hover:after:w-full">MENU</a>
+        <a href="#restaurant-benefits"
+          class="relative hover:text-yellow-600 transition after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-yellow-600 after:transition-all hover:after:w-full">BENEFITS</a>
+        <a href="#find-locations"
+          class="relative hover:text-yellow-600 transition after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-yellow-600 after:transition-all hover:after:w-full">MAP</a>
+        <a href="#dpino"
+          class="relative hover:text-yellow-600 transition after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-yellow-600 after:transition-all hover:after:w-full">SWAP
+          $DPINO</a>
+        <a href="#partner"
+          class="relative hover:text-yellow-600 transition after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-yellow-600 after:transition-all hover:after:w-full">PARTNER</a>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="flex items-center gap-3 md:gap-5 w-full md:w-auto">
+        <!-- Connect Wallet -->
+        <div class="flex gap-3">
+          <a href="https://jup.ag/swap?sell=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&buy=So11111111111111111111111111111111111111112"
+            target="_blank"
+            class="hidden md:block font-serif tracking-widest border border-gold text-gold text-[13px] px-5 py-[8px] rounded hover:bg-gold hover:text-black transition text-center">
+            Connect Wallet
+          </a>
+
+          <button
+            class="md:hidden font-serif tracking-widest border border-gold text-[#d4b06a] text-[11px] px-3 py-[6px] rounded hover:bg-gold hover:text-black transition">
+            Connect Wallet
+          </button>
+        </div>
+
+        <!-- Hamburger Menu -->
+        <button id="menuBtn" class="md:hidden ml-auto text-gold text-2xl">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu"
+      class="hidden md:hidden bg-black border-t border-yellow-900/40 px-6 py-6 space-y-4 text-sm tracking-widest text-[#d4b06a] font-serif">
+      <a href="#restaurant-program" class="block hover:text-yellow-600">PROGRAM</a>
+      <a href="#dark-pino-menu" class="block hover:text-yellow-600">MENU</a>
+      <a href="#restaurant-benefits" class="block hover:text-yellow-600">BENEFITS</a>
+      <a href="#find-locations" class="block hover:text-yellow-600">MAP</a>
+      <a href="#dpino" class="block hover:text-yellow-600">SWAP $DPINO</a>
+      <a href="#partner" class="block hover:text-yellow-600">PARTNER</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section
+    class="bg-hero bg-cover bg-center md:bg-right min-h-[70vh] md:min-h-[720px] flex items-center pt-20 sm:pt-24 border-b border-[#7a5a2b]">
+    <div class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 w-full grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <!-- TITLE -->
+        <h1
+          class="animate-slideDown relative inline-block font-serif text-3xl sm:text-4xl md:text-6xl mb-4 sm:mb-6 leading-snug sm:leading-tight text-transparent bg-clip-text bg-gradient-to-b from-[#f6d28b] via-[#d4a24b] to-[#8c5a1c] drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] after:content-[''] after:absolute after:left-0 md:after:left-0 after:-bottom-1 sm:after:-bottom-2 after:w-full after:h-[2px] after:bg-gradient-to-r after:from-transparent after:via-[#d4a24b] after:to-transparent">
+          THE DARK PINO MENU
+        </h1>
+
+        <!-- SUBTITLE -->
+        <p
+          class="animate-slideLeft font-serif text-sm sm:text-base text-[#e7c98a] mb-4 sm:mb-6 tracking-[0.12em] text-center mx-auto">
+          Luxury Dining × Meme Coin
+        </p>
+
+        <!-- BUTTONS -->
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full justify-center md:justify-start">
+          <a href="#partner-info"
+            class="font-serif animate-slideUp px-5 sm:px-6 py-2 rounded bg-gradient-to-b from-[#7a1e16] to-[#3a0b08] border border-[#a04136] text-white shadow-lg shadow-red-900/40 hover:scale-105 hover:shadow-red-800/60 transition"
+            style="animation-delay: 0.3s">
+            Become a Partner
+          </a>
+
+          <button
+            class="font-serif animate-slideUp px-5 sm:px-6 py-2 rounded-md border border-[#d4a24b] text-black bg-gradient-to-b from-[#f6d28b] to-[#caa55b] hover:bg-gradient-to-b hover:from-[#f6d28b] hover:to-[#caa55b] hover:text-black shadow-[0_0_10px_rgba(212,162,75,0.3)] hover:shadow-[0_0_14px_rgba(212,162,75,0.6)] transition duration-300"
+            style="animation-delay: 0.6s">
+            View Program
+          </button>
+
+          <a href="#dpino"
+            class="font-serif animate-slideUp px-5 sm:px-6 py-2 rounded-md border border-[#d4a24b] text-black bg-gradient-to-b from-[#f6d28b] to-[#caa55b] hover:bg-gradient-to-b hover:from-[#f6d28b] hover:to-[#caa55b] hover:text-black shadow-[0_0_10px_rgba(212,162,75,0.3)] hover:shadow-[0_0_14px_rgba(212,162,75,0.6)] transition duration-300"
+            style="animation-delay: 0.9s">
+            Swap $DPINO
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESTAURANT PROGRAM -->
+  <section id="restaurant-program" class="relative pt-6 pb-16 bg-[#0b0b0b] bg-cover bg-center border-b border-[#7a5a2b]"
+    style="
+        background-image: url(&quot;/assets/section/background/bg1.webp&quot;);
+      ">
+    <!-- overlay -->
+    <div class="absolute inset-0 bg-black/10"></div>
+
+    <div class="relative z-10 max-w-[1500px] mx-auto px-6">
+      <!-- TITLE -->
+      <div
+        class="flex items-center justify-center mb-6 opacity-0 -translate-y-6 transition-all duration-1000 ease-out animate-on-scroll px-4">
+        <!-- Garis kiri -->
+        <div class="flex-1 h-[1px] bg-gradient-to-r from-transparent to-[#d4a24b]"></div>
+
+        <!-- Judul -->
+        <h2
+          class="mx-4 text-center font-serif text-[#e7c98a] tracking-[0.35em] text-base sm:text-2xl md:text-3xl lg:text-4xl relative overflow-hidden scan-text">
+          RESTAURANT PROGRAM
+        </h2>
+
+        <!-- Garis kanan -->
+        <div class="flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#d4a24b]"></div>
+      </div>
+
+      <!-- CARDS -->
+      <div id="cards" class="grid md:grid-cols-7 gap-2">
+
+        <!-- CARD 1 -->
+        <div
+          class="card relative border border-[#d4a24b]/20 overflow-hidden group transform opacity-0 -translate-x-10 transition-all duration-700 ease-out hover:scale-105 shadow-[0_0_18px_3px_rgba(212,162,75,0.18)]">
+
+          <img src="/assets/section/restaurantProgram/01.webp" class="w-full h-52 object-cover" />
+
+          <!-- Overlay gradien utama -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/80 to-transparent"></div>
+
+          <!-- Overlay hitam tipis di bagian atas saja -->
+          <div class="absolute top-0 left-0 w-full h-1/3 bg-black/40"></div>
+
+          <div class="absolute top-4 left-5">
+            <span class="text-[#d4a24b] font-serif text-3xl">01</span>
+            <h3 class="font-serif text-[#e7c98a] text-sm tracking-[0.12em]">
+              Free to Start
+            </h3>
+            <p class="text-gray-300 text-[11px] leading-relaxed mt-1">
+              No cost, no contracts for the first 60 days. Zero risk to try.
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div
+          class="card relative border border-[#d4a24b]/20 overflow-hidden group transform opacity-0 -translate-x-10 transition-all duration-700 ease-out hover:scale-105 shadow-[0_0_18px_3px_rgba(212,162,75,0.18)]">
+
+          <img src="/assets/section/restaurantProgram/02.webp" class="w-full h-52 object-cover" />
+
+          <!-- Overlay gradien utama -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/80 to-transparent"></div>
+
+          <!-- Overlay hitam tipis di bagian atas -->
+          <div class="absolute top-0 left-0 w-full h-1/3 bg-black/40"></div>
+
+          <div class="absolute top-4 left-5">
+            <span class="text-[#d4a24b] font-serif text-3xl">02</span>
+            <h3 class="font-serif text-[#e7c98a] text-sm tracking-[0.12em]">
+              New Revenue Stream
+            </h3>
+            <p class="text-gray-300 text-[11px] leading-relaxed mt-1">
+              A premium signature item your kitchen can execute with ingredients you already stock.
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div
+          class="card relative border border-[#d4a24b]/20 overflow-hidden group transform opacity-0 -translate-x-10 transition-all duration-700 ease-out hover:scale-105 shadow-[0_0_18px_3px_rgba(212,162,75,0.18)]">
+
+          <img src="/assets/section/restaurantProgram/03.webp" class="w-full h-52 object-cover" />
+
+          <!-- Overlay gradien utama -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/80 to-transparent"></div>
+
+          <!-- Overlay hitam tipis di bagian atas -->
+          <div class="absolute top-0 left-0 w-full h-1/3 bg-black/40"></div>
+
+          <div class="absolute top-4 left-5">
+            <span class="text-[#d4a24b] font-serif text-3xl">03</span>
+            <h3 class="font-serif text-[#e7c98a] text-sm tracking-[0.12em]">
+              Built-In Marketing
+            </h3>
+            <p class="text-gray-300 text-[11px] leading-relaxed mt-1">
+              Every customer who posts becomes free advertising. Real photos, real people, real reach.
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div
+          class="card relative border border-[#d4a24b]/20 overflow-hidden group transform opacity-0 -translate-x-10 transition-all duration-700 ease-out hover:scale-105 shadow-[0_0_18px_3px_rgba(212,162,75,0.18)]">
+
+          <img src="/assets/section/restaurantProgram/04.webp" class="w-full h-52 object-cover" />
+
+          <!-- Overlay gradien utama -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/80 to-transparent"></div>
+
+          <!-- Overlay hitam tipis di bagian atas -->
+          <div class="absolute top-0 left-0 w-full h-1/3 bg-black/40"></div>
+
+          <div class="absolute top-4 left-5">
+            <span class="text-[#d4a24b] font-serif text-3xl">04</span>
+            <h3 class="font-serif text-[#e7c98a] text-sm tracking-[0.12em]">
+              Crypto Rewards Drive Repeat Visits
+            </h3>
+            <p class="text-gray-300 text-[11px] leading-relaxed mt-1">
+              Customers earn $DPINO tokens and come back to spend them. Loyalty built into every order.
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 5 -->
+        <div
+          class="card relative border border-[#d4a24b]/20 overflow-hidden group transform opacity-0 -translate-x-10 transition-all duration-700 ease-out hover:scale-105 shadow-[0_0_18px_3px_rgba(212,162,75,0.18)]">
+
+          <img src="/assets/section/restaurantProgram/05.webp" class="w-full h-52 object-cover" />
+
+          <!-- Overlay gradien utama -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/80 to-transparent"></div>
+
+          <!-- Overlay hitam tipis di bagian atas -->
+          <div class="absolute top-0 left-0 w-full h-1/3 bg-black/40"></div>
+
+          <div class="absolute top-4 left-5">
+            <span class="text-[#d4a24b] font-serif text-3xl">05</span>
+            <h3 class="font-serif text-[#e7c98a] text-sm tracking-[0.12em]">
+              Zero Waste Ingredients
+            </h3>
+            <p class="text-gray-300 text-[11px] leading-relaxed mt-1">
+              Every Dark Pino signature ingredient has a 3–12 month shelf life. Nothing goes bad sitting on a shelf.
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 6 -->
+        <div
+          class="card relative border border-[#d4a24b]/20 overflow-hidden group transform opacity-0 -translate-x-10 transition-all duration-700 ease-out hover:scale-105 shadow-[0_0_18px_3px_rgba(212,162,75,0.18)]">
+
+          <img src="/assets/section/restaurantProgram/06.webp" class="w-full h-52 object-cover" />
+
+          <!-- Overlay gradien utama -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/80 to-transparent"></div>
+
+          <!-- Overlay hitam tipis di bagian atas -->
+          <div class="absolute top-0 left-0 w-full h-1/3 bg-black/40"></div>
+
+          <div class="absolute top-4 left-5">
+            <span class="text-[#d4a24b] font-serif text-3xl">06</span>
+            <h3 class="font-serif text-[#e7c98a] text-sm tracking-[0.12em]">
+              Global Brand Association
+            </h3>
+            <p class="text-gray-300 text-[11px] leading-relaxed mt-1">
+              Align your restaurant with a growing Web3 lifestyle brand expanding worldwide.
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 7 -->
+        <div
+          class="card relative border border-[#d4a24b]/20 overflow-hidden group transform opacity-0 -translate-x-10 transition-all duration-700 ease-out hover:scale-105 shadow-[0_0_18px_3px_rgba(212,162,75,0.18)]">
+
+          <img src="/assets/section/restaurantProgram/07.webp" class="w-full h-52 object-cover" />
+
+          <!-- Overlay gradien utama -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/80 to-transparent"></div>
+
+          <!-- Overlay hitam tipis di bagian atas -->
+          <div class="absolute top-0 left-0 w-full h-1/3 bg-black/40"></div>
+
+          <div class="absolute top-4 left-5">
+            <span class="text-[#d4a24b] font-serif text-3xl">07</span>
+            <h3 class="font-serif text-[#e7c98a] text-sm tracking-[0.12em]">
+              Simple Setup
+            </h3>
+            <p class="text-gray-300 text-[11px] leading-relaxed mt-1">
+              One QR code on the table. No new equipment. No staff training. Plug and play.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DARK PINO MENU -->
+  <section id="dark-pino-menu" class="relative pt-6 pb-16 bg-cover bg-center border-b border-[#7a5a2b]" style="
+        background-image: url(&quot;/assets/section/background/bg1.webp&quot;);
+      ">
+    <!-- dark overlay -->
+    <div class="absolute inset-0 bg-black/10"></div>
+
+    <div class="relative z-10 max-w-[1500px] mx-auto px-6">
+      <!-- TITLE -->
+      <div class="flex items-center justify-center mb-6 fade-down px-4">
+        <!-- Garis kiri -->
+        <div class="flex-1 h-[1px] bg-gradient-to-r from-transparent to-[#d4a24b]"></div>
+
+        <!-- Judul -->
+        <h2
+          class="mx-4 text-center font-serif text-[#e7c98a] tracking-[0.35em] text-base sm:text-2xl md:text-3xl lg:text-4xl relative overflow-hidden scan-text">
+          DARK PINO MENU
+        </h2>
+
+        <!-- Garis kanan -->
+        <div class="flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#d4a24b]"></div>
+      </div>
+
+      <!-- MENU GRID -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 menu-grid">
+
+        <!-- CARD 1 -->
+        <div class="group menu-card">
+          <div class="relative h-56 border border-[#d4a24b]/20 overflow-hidden 
+          shadow-[0_0_14px_2px_rgba(212,162,75,0.15)] transition duration-500 hover:scale-105">
+
+            <div class="absolute inset-0 bg-black/10"></div>
+
+            <div class="relative flex items-center h-full px-5 gap-4">
+
+              <!-- Image -->
+              <div class="flex-1 flex justify-center">
+                <img src="/assets/section/darkpinoMenu/dp_uni_roll.webp"
+                  class="w-full h-32 object-cover shadow-lg transition duration-500 group-hover:scale-105" />
+              </div>
+
+              <!-- Text -->
+              <div class="flex-[1.2] text-left">
+                <h3 class="font-serif text-[#e7c98a] text-lg md:text-xl leading-tight tracking-wide">
+                  Dark Pino <br> Uni Roll
+                </h3>
+
+                <p class="mt-2 text-gray-300 text-xs leading-relaxed">
+                  Spicy tuna and salmon, aburi torched, topped with tobiko,
+                  truffle oil, yuzu ponzu, and smoked sea salt. 6 pieces.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="group menu-card">
+          <div class="relative h-56 border border-[#d4a24b]/20 overflow-hidden 
+          shadow-[0_0_14px_2px_rgba(212,162,75,0.15)] transition duration-500 hover:scale-105">
+
+            <div class="absolute inset-0 bg-black/10"></div>
+
+            <div class="relative flex items-center h-full px-5 gap-4">
+
+              <div class="flex-1 flex justify-center">
+                <img src="/assets/section/darkpinoMenu/dp_striploin.webp"
+                  class="w-full h-auto max-h-36 object-contain sm:object-cover shadow-lg transition duration-500 group-hover:scale-105" />
+              </div>
+
+              <div class="flex-[1.2] text-left">
+                <h3 class="font-serif text-[#e7c98a] text-lg md:text-xl leading-tight tracking-wide">
+                  Dark Pino <br> Striploin
+                </h3>
+
+                <p class="mt-2 text-gray-300 text-xs leading-relaxed">
+                  8oz New York striploin seared in black garlic butter, finished with porcini jus, truffle salt, and
+                  crispy
+                  shallots.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="group menu-card">
+          <div class="relative h-56 border border-[#d4a24b]/20 overflow-hidden 
+          shadow-[0_0_14px_2px_rgba(212,162,75,0.15)] transition duration-500 hover:scale-105">
+
+            <div class="absolute inset-0 bg-black/10"></div>
+
+            <div class="relative flex items-center h-full px-5 gap-4">
+
+              <div class="flex-1 flex justify-center">
+                <img src="/assets/section/darkpinoMenu/dp_smash_burger.webp"
+                  class="w-full h-auto max-h-36 object-contain sm:object-cover shadow-lg transition duration-500 group-hover:scale-105" />
+              </div>
+
+              <div class="flex-[1.2] text-left">
+                <h3 class="font-serif text-[#e7c98a] text-lg md:text-xl leading-tight tracking-wide">
+                  Dark Pino <br> Smash Burger
+                </h3>
+
+                <p class="mt-2 text-gray-300 text-xs leading-relaxed">
+                  Double smash patty cooked in wagyu tallow, aged cheddar, caramelized onions, pickles, and miso aioli
+                  on a
+                  brioche bun.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="group menu-card">
+          <div class="relative h-56 border border-[#d4a24b]/20 overflow-hidden 
+          shadow-[0_0_14px_2px_rgba(212,162,75,0.15)] transition duration-500 hover:scale-105">
+
+            <div class="absolute inset-0 bg-black/10"></div>
+
+            <div class="relative flex items-center h-full px-5 gap-4">
+
+              <div class="flex-1 flex justify-center">
+                <img src="/assets/section/darkpinoMenu/dp_truffle_pizza.webp"
+                  class="w-full h-auto max-h-36 object-contain sm:object-cover shadow-lg transition duration-500 group-hover:scale-105" />
+              </div>
+
+              <div class="flex-[1.2] text-left">
+                <h3 class="font-serif text-[#e7c98a] text-lg md:text-xl leading-tight tracking-wide">
+                  Dark Pino <br> Truffle Pizza
+                </h3>
+
+                <p class="mt-2 text-gray-300 text-xs leading-relaxed">
+                  Black garlic cream base, fresh mozzarella, prosciutto, wild arugula, shaved parmesan, finished with
+                  truffle paste and aged soy glaze.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESTAURANT BENEFITS -->
+  <section id="restaurant-benefits" class="relative pt-6 pb-16 bg-cover bg-center border-b border-[#7a5a2b]" style="
+        background-image: url(&quot;/assets/section/background/bg1.webp&quot;);
+      ">
+    <!-- overlay -->
+    <div class="absolute inset-0 bg-black/10"></div>
+
+    <div class="relative z-10 max-w-[1500px] mx-auto px-6">
+      <!-- TITLE -->
+      <div class="flex items-center justify-center mb-6 fade-down-benefits px-4">
+        <!-- Garis kiri -->
+        <div class="flex-1 h-[1px] bg-gradient-to-r from-transparent to-[#d4a24b]"></div>
+
+        <!-- Judul -->
+        <h2
+          class="mx-4 text-center font-serif text-[#e7c98a] tracking-[0.35em] text-base sm:text-2xl md:text-3xl lg:text-4xl relative overflow-hidden scan-text">
+          RESTAURANT BENEFITS
+        </h2>
+
+        <!-- Garis kanan -->
+        <div class="flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#d4a24b]"></div>
+      </div>
+
+      <!-- CARDS -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 benefits-grid">
+        <!-- CARD 1 -->
+        <div class="benefit-card">
+          <div
+            class="border border-gray-400/20 bg-white/10 px-14 py-8 text-center backdrop-blur-sm transform transition duration-300 hover:scale-105 shadow-[0_0_18px_3px_rgba(212,162,75,0.15)]">
+            <h3 class="text-white text-[15px] font-medium mb-4 tracking-[0.3px] relative">
+              Foot Traffic
+              <span class="absolute left-0 bottom-[-8px] w-full h-[1px] bg-yellow-500/30"></span>
+            </h3>
+            <p class="text-gray-400 text-[12px] leading-[1.7] font-light">
+              Boost feet traffic—Pino phone<br />
+              to the right door customers
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="benefit-card">
+          <div
+            class="border border-gray-400/20 bg-white/10 px-14 py-8 text-center backdrop-blur-sm transform transition duration-300 hover:scale-105 shadow-[0_0_18px_3px_rgba(212,162,75,0.15)]">
+            <h3 class="text-white text-[15px] font-medium mb-4 tracking-[0.3px] relative">
+              Social Reach
+              <span class="absolute left-0 bottom-[-8px] w-full h-[1px] bg-yellow-500/30"></span>
+            </h3>
+            <p class="text-gray-400 text-[12px] leading-[1.7] font-light">
+              Boost the network share<br />
+              for better recognition
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="benefit-card">
+          <div
+            class="border border-gray-400/20 bg-white/10 px-14 py-8 text-center backdrop-blur-sm transform transition duration-300 hover:scale-105 shadow-[0_0_18px_3px_rgba(212,162,75,0.15)]">
+            <h3 class="text-white text-[15px] font-medium mb-4 tracking-[0.3px] relative">
+              Zero Ad Spend
+              <span class="absolute left-0 bottom-[-8px] w-full h-[1px] bg-yellow-500/30"></span>
+            </h3>
+            <p class="text-gray-400 text-[12px] leading-[1.7] font-light">
+              Grow gain naturally impressions<br />
+              organic partners and traffic
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIND DARK PINO LOCATIONS -->
+  <section id="find-locations" class="relative pt-6 pb-16 bg-cover bg-center" style="
+        background-image: url(&quot;/assets/section/background/bg1.webp&quot;);
+      ">
+    <!-- overlay -->
+    <div class="absolute inset-0 bg-black/10"></div>
+
+    <div class="relative z-10 max-w-[1500px] mx-auto px-6">
+      <!-- TITLE -->
+      <div class="flex items-center justify-center mb-6 fade-down-locations px-4">
+        <!-- Garis kiri -->
+        <div class="flex-1 h-[1px] bg-gradient-to-r from-transparent to-[#d4a24b]"></div>
+
+        <!-- Judul -->
+        <h2
+          class="mx-4 text-center font-serif text-[#e7c98a] tracking-[0.35em] text-base sm:text-2xl md:text-3xl lg:text-4xl relative overflow-hidden scan-text">
+          FIND DARK PINO LOCATIONS
+        </h2>
+
+        <!-- Garis kanan -->
+        <div class="flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#d4a24b]"></div>
+      </div>
+
+      <!-- LEAFLET -->
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+      <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+      <section class="relative w-full">
+
+        <!-- LEAFLET -->
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+        <section class="relative w-full">
+
+          <!-- MAP CONTAINER -->
+          <div class="relative w-full h-[320px] md:h-[420px] overflow-hidden border border-gray-200 shadow-xl">
+
+            <!-- SEARCH BAR -->
+            <form id="locationForm"
+              class="absolute right-6 top-6 z-[1000] flex items-center bg-white/95 backdrop-blur-md px-4 py-2 rounded-full shadow-lg border border-gray-200">
+
+              <input type="text" id="locationInput" placeholder="Search location..."
+                class="w-[180px] md:w-[230px] text-sm text-gray-800 placeholder-gray-400 outline-none bg-transparent" />
+
+              <button type="submit" class="ml-2 flex items-center justify-center cursor-pointer">
+                <img src="/assets/icons/search.webp" class="w-4 h-4 opacity-70 hover:opacity-100 transition">
+              </button>
+
+            </form>
+
+            <!-- MAP -->
+            <div id="map" class="w-full h-full"></div>
+
+          </div>
+
+        </section>
+
+        <script>
+
+          const restaurantLat = 49.2827;
+          const restaurantLng = -123.1207;
+
+          const restaurantAddress = "1184 Denman St, Vancouver, BC V6G 2M9, Canada";
+
+          const map = L.map("map").setView([restaurantLat, restaurantLng], 13);
+
+          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution: "© OpenStreetMap contributors",
+          }).addTo(map);
+
+          map.closePopupOnClick = true;
+
+          let marker = null;
+          let searchTimeout = null;
+
+
+          // popup restaurant (Directions)
+          function restaurantPopup() {
+
+            const encodedAddress = encodeURIComponent(restaurantAddress);
+
+            return `
+          <div class="text-center">
+            <div class="font-semibold text-gray-800 mb-1">
+              LUCKY SUSHI CO.
+            </div>
+        
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=${encodedAddress}"
+              target="_blank"
+              class="text-blue-600 text-sm hover:underline"
+            >
+              Directions
+            </a>
+          </div>
+          `;
+          }
+
+
+          // default restaurant marker
+          marker = L.marker([restaurantLat, restaurantLng])
+            .addTo(map)
+            .bindPopup(restaurantPopup())
+            .openPopup();
+
+
+          // Vancouver boundary
+          const vancouverBounds = [-123.2247, 49.1983, -123.0237, 49.3167];
+
+
+          // helper create marker
+          function setMarker(lat, lon, popupText) {
+
+            if (marker) {
+              map.removeLayer(marker);
+            }
+
+            marker = L.marker([lat, lon])
+              .addTo(map)
+              .bindPopup(popupText)
+              .openPopup();
+
+            map.setView([lat, lon], 15);
+
+          }
+
+
+          // search location
+          async function searchLocation(location) {
+
+            if (!location || location.length < 2) {
+              alert("Masukkan nama lokasi yang valid.");
+              return;
+            }
+
+            const input = document.getElementById("locationInput");
+            input.disabled = true;
+
+            try {
+
+              const url =
+                `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(location)}&bounded=1&viewbox=${vancouverBounds[0]},${vancouverBounds[3]},${vancouverBounds[2]},${vancouverBounds[1]}`;
+
+              const res = await fetch(url, {
+                headers: {
+                  "Accept-Language": "en-US",
+                  "User-Agent": "LeafletMapVancouver/1.0"
+                }
+              });
+
+              if (!res.ok) throw new Error("Network error");
+
+              const data = await res.json();
+
+              if (!data.length) {
+                alert("Lokasi tidak ditemukan di Vancouver.");
+                return;
+              }
+
+              const lat = parseFloat(data[0].lat);
+              const lon = parseFloat(data[0].lon);
+              const name = data[0].display_name;
+
+              setMarker(lat, lon, `<b>${name}</b>`);
+
+            } catch (err) {
+
+              console.error(err);
+              alert("Terjadi error saat mencari lokasi.");
+
+            } finally {
+
+              input.disabled = false;
+
+            }
+
+          }
+
+
+          // submit search
+          document
+            .getElementById("locationForm")
+            .addEventListener("submit", function (e) {
+
+              e.preventDefault();
+
+              const location = document
+                .getElementById("locationInput")
+                .value
+                .trim();
+
+              searchLocation(location);
+
+            });
+
+
+          // realtime search
+          document
+            .getElementById("locationInput")
+            .addEventListener("input", function () {
+
+              clearTimeout(searchTimeout);
+
+              const value = this.value.trim();
+
+              if (value.length < 3) return;
+
+              searchTimeout = setTimeout(() => {
+                searchLocation(value);
+              }, 700);
+
+            });
+
+
+          // click map
+          map.on("click", function (e) {
+
+            const lat = e.latlng.lat;
+            const lon = e.latlng.lng;
+
+            setMarker(
+              lat,
+              lon,
+              `Lat: ${lat.toFixed(5)}<br>Lng: ${lon.toFixed(5)}`
+            );
+
+          });
+
+        </script>
+    </div>
+  </section>
+
+  <!-- SWAP DPINO SECTION -->
+  <section id="dpino" class="relative pt-6 pb-16 bg-cover bg-center border-b border-[#7a5a2b]" style="
+        background-image: url(&quot;/assets/section/background/bg1.webp&quot;);
+      ">
+    <!-- overlay -->
+    <div class="absolute inset-0 bg-black/10"></div>
+
+    <div class="relative z-10 max-w-[1200px] mx-auto px-6">
+      <!-- TITLE -->
+      <div class="flex items-center justify-center mb-6 fade-down-swap px-4">
+        <!-- Garis kiri -->
+        <div class="flex-1 h-[1px] bg-gradient-to-r from-transparent to-[#d4a24b]"></div>
+
+        <!-- Judul -->
+        <h2
+          class="mx-4 text-center font-serif text-[#e7c98a] tracking-[0.35em] text-base sm:text-2xl md:text-3xl lg:text-4xl relative overflow-hidden scan-text">
+          SWAP $DPINO
+        </h2>
+
+        <!-- Garis kanan -->
+        <div class="flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#d4a24b]"></div>
+      </div>
+
+      <!-- CARDS -->
+      <div class="grid md:grid-cols-3 gap-4 text-center mb-8 pricing-grid">
+        <!-- CARD 1 -->
+        <div class="pricing-card">
+          <div
+            class="border border-[#c9a15b]/10 bg-white/10 backdrop-blur-sm transform transition duration-300 hover:scale-105 shadow-[0_0_18px_3px_rgba(212,162,75,0.15)]">
+            <div class="border-b border-[#c9a15b]/20 py-2 bg-black/40">
+              <p class="font-serif text-[#e6c27a] text-[18px] tracking-[0.1em] font-semibold">
+                You Pay
+              </p>
+            </div>
+
+            <div class="py-5">
+              <p class="text-white text-3xl font-semibold">
+                2<span class="font-serif text-[#e6c27a] text-[14px] tracking-[0.04em]">
+                  Months Free</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="pricing-card">
+          <div
+            class="border border-[#c9a15b]/10 bg-white/10 backdrop-blur-sm transform transition duration-300 hover:scale-105 shadow-[0_0_18px_3px_rgba(212,162,75,0.15)]">
+            <div class="border-b border-[#c9a15b]/20 py-2 bg-black/40">
+              <p class="font-serif text-[#e6c27a] text-[18px] tracking-[0.1em] font-semibold">
+                Standard
+              </p>
+            </div>
+
+            <div class="py-5">
+              <p class="text-white text-3xl font-semibold">
+                $499<span class="font-serif text-[#e6c27a] text-[14px] tracking-[0.04em]">
+                  / Month
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="pricing-card">
+          <div
+            class="border border-[#c9a15b]/10 bg-white/10 backdrop-blur-sm transform transition duration-300 hover:scale-105 shadow-[0_0_18px_3px_rgba(212,162,75,0.15)]">
+            <div class="border-b border-[#c9a15b]/20 py-2 bg-black/40">
+              <p class="font-serif text-[#e6c27a] text-[18px] tracking-[0.1em] font-semibold">
+                Staking Partner
+              </p>
+            </div>
+
+            <div class="py-5">
+              <p class="text-[#e6c27a] font-semibold font-serif text-[14px] tracking-[0.04em]">
+                Stake 5,000,000 $DPINO
+              </p>
+              <p class="font-serif text-[#e6c27a] text-[14px] tracking-[0.04em]">
+                Free Forever
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUTTON -->
+      <div class="max-w-[320px] mx-auto mt-6">
+        <a href="https://jup.ag/swap?sell=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&buy=So11111111111111111111111111111111111111112"
+          target="_blank">
+          <button
+            class="rounded-md relative w-[calc(100%+10px)] -mx-[5px] py-2 border border-[#d4a24b] text-[#e7c98a] bg-black font-semibold text-sm overflow-hidden transition duration-300 transform hover:scale-105 hover:bg-[#d4a24b]/10">
+            <span
+              class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#d4a24b]/30 via-transparent to-transparent rounded"></span>
+            Connect Wallet
+          </button>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNER INFO -->
+  <section id="partner-info" class="relative py-16 bg-cover bg-center border-b border-[#7a5a2b]"
+    style="background-image:url('/assets/section/background/bg1.webp')">
+
+    <div class="absolute inset-0 bg-black/20"></div>
+
+    <div class="relative z-10 max-w-[1100px] mx-auto px-6 text-center">
+
+      <!-- TITLE -->
+      <div id="partner-title"
+        class="flex items-center justify-center mb-6 px-4 opacity-0 -translate-y-5 transition-all duration-1000 ease-out">
+
+        <div class="flex-1 h-[1px] bg-gradient-to-r from-transparent to-[#d4a24b]"></div>
+
+        <h2
+          class="mx-4 text-center font-serif text-[#e7c98a] tracking-[0.35em] text-base sm:text-2xl md:text-3xl lg:text-4xl relative overflow-hidden scan-text">
+          BECOME A DARK PINO PARTNER
+        </h2>
+
+        <div class="flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#d4a24b]"></div>
+      </div>
+
+      <script>
+        const el = document.getElementById('partner-title');
+
+        const obs = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+            obs.unobserve(el);
+          }
+        }, { threshold: 0.3 });
+
+        obs.observe(el);
+      </script>
+
+      <p id="animated-text" class="text-[#e7c98a]/80 max-w-[750px] mx-auto text-sm leading-relaxed mb-10
+              opacity-0 translate-y-10 transition-all duration-[1200ms] ease-out">
+        Dark Pino partners with restaurants worldwide to create exclusive menu items
+        that connect food culture with the Web3 community. Our program helps
+        restaurants increase foot traffic, grow social reach, and generate new
+        revenue streams while introducing customers to the Dark Pino ecosystem.
+      </p>
+
+      <script>
+        const text = document.getElementById('animated-text');
+
+        function isInViewport(el) {
+          const rect = el.getBoundingClientRect();
+          return rect.top < window.innerHeight * 0.9 && rect.bottom >= 0;
+        }
+
+        function handleScroll() {
+          if (isInViewport(text)) {
+            text.classList.remove('opacity-0', 'translate-y-10');
+            text.classList.add('opacity-100', 'translate-y-0');
+            window.removeEventListener('scroll', handleScroll);
+          }
+        }
+
+        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+      </script>
+
+      <!-- VIDEO + FORM -->
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+
+        <!-- VIDEO AI -->
+        <div class="overflow-hidden max-h-[420px] md:max-h-[570px] 
+                    flex items-center justify-center">
+
+          <video class="max-h-full max-w-[70%] object-contain" autoplay muted loop playsinline controls
+            preload="metadata" poster="/assets/video/darkpino-preview.jpg">
+
+            <source src="/assets/video/AI.mp4" type="video/mp4">
+
+          </video>
+
+        </div>
+
+        <!-- FORM -->
+        <div
+          class="max-w-[600px] mx-auto p-6 bg-black/40 backdrop-blur-md rounded-md shadow-[0_0_25px_rgba(212,162,75,0.2)] border border-[#d4a24b]/20">
+
+          <h3 class="font-serif text-[#e7c98a] text-2xl mb-6 text-center tracking-wide drop-shadow-md">
+            Partner Inquiry
+          </h3>
+
+          <form id="restaurant-form" class="space-y-5">
+
+            <input type="text" name="restaurant_name" placeholder="Restaurant Name"
+              class="w-full bg-black/50 border border-[#d4a24b]/40 rounded-md px-5 py-3 text-white placeholder-[#e7c98a]/60 outline-none focus:ring-2 focus:ring-[#d4a24b]/50 focus:border-[#d4a24b] transition-all duration-300 shadow-inner" />
+
+            <input type="text" name="owner_name" placeholder="Owner Name"
+              class="w-full bg-black/50 border border-[#d4a24b]/40 rounded-md px-5 py-3 text-white placeholder-[#e7c98a]/60 outline-none focus:ring-2 focus:ring-[#d4a24b]/50 focus:border-[#d4a24b] transition-all duration-300 shadow-inner" />
+
+            <input type="email" name="email" placeholder="Email"
+              class="w-full bg-black/50 border border-[#d4a24b]/40 rounded-md px-5 py-3 text-white placeholder-[#e7c98a]/60 outline-none focus:ring-2 focus:ring-[#d4a24b]/50 focus:border-[#d4a24b] transition-all duration-300 shadow-inner" />
+
+            <input type="text" name="location" placeholder="City / Country"
+              class="w-full bg-black/50 border border-[#d4a24b]/40 rounded-md px-5 py-3 text-white placeholder-[#e7c98a]/60 outline-none focus:ring-2 focus:ring-[#d4a24b]/50 focus:border-[#d4a24b] transition-all duration-300 shadow-inner" />
+
+            <textarea name="message" placeholder="Tell us about your restaurant..." rows="4"
+              class="w-full bg-black/50 border border-[#d4a24b]/40 rounded-md px-5 py-3 text-white placeholder-[#e7c98a]/60 outline-none focus:ring-2 focus:ring-[#d4a24b]/50 focus:border-[#d4a24b] transition-all duration-300 shadow-inner"></textarea>
+
+            <button type="submit" class="w-full px-6 py-2 md:px-10 md:py-3 rounded-md border border-[#d4a24b]
+                   text-[#e7c98a] bg-black font-semibold text-sm overflow-hidden
+                   transition duration-300 transform
+                   hover:scale-105 hover:bg-[#d4a24b]/10">
+              <span class="absolute inset-0 pointer-events-none
+                     bg-gradient-to-t from-[#d4a24b]/30 via-transparent to-transparent rounded">
+              </span>
+              Submit Inquiry
+            </button>
+
+          </form>
+
+          <!-- =================== EMAILJS SCRIPT =================== -->
+          <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+          <script>
+            // Inisialisasi EmailJS
+            emailjs.init('u4d15N-CpDaHRn3aD'); // Ganti dengan Public Key EmailJS
+
+            // Ambil form
+            const form = document.getElementById('restaurant-form');
+
+            form.addEventListener('submit', function (e) {
+              e.preventDefault(); // cegah reload halaman
+
+              // Kirim data ke EmailJS
+              emailjs.sendForm('service_iuw8hdc', 'template_r9zogtb', form)
+                .then(() => {
+                  alert('Inquiry sent successfully!'); // notifikasi sukses
+                  form.reset(); // reset form
+                }, (error) => {
+                  alert('Failed to send inquiry: ' + JSON.stringify(error)); // notifikasi error
+                });
+            });
+          </script>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- LET'S BUILD TOGETHER -->
+  <section id="partner" class="relative py-14 bg-cover bg-center border-b border-[#7a5a2b]"
+    style="background-image: url(/assets/section/background/bg1.webp)">
+    <!-- overlay -->
+    <div class="absolute inset-0 bg-black/10"></div>
+
+    <div class="relative z-10 max-w-[1200px] mx-auto px-6 text-center">
+      <!-- TITLE -->
+      <div id="build-section" class="build-section flex items-center justify-center mb-6 px-4">
+        <!-- Garis kiri -->
+        <div class="flex-1 h-[1px] bg-gradient-to-r from-transparent to-[#d4a24b]"></div>
+
+        <!-- Judul -->
+        <h2
+          class="mx-4 text-center font-serif text-[#e7c98a] tracking-[0.35em] text-base sm:text-2xl md:text-3xl lg:text-4xl relative overflow-hidden scan-text">
+          LET'S BUILD TOGETHER
+        </h2>
+
+        <!-- Garis kanan -->
+        <div class="flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#d4a24b]"></div>
+      </div>
+
+      <!-- CONTENT 7 -->
+      <!-- ANIMASI ( LET'S BUILD TOGETHER ) -->
+      <script>
+        const section = document.getElementById("build-section");
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.3 },
+        );
+
+        observer.observe(section);
+      </script>
+
+      <!-- BUTTON -->
+      <div class="flex justify-center">
+        <div class="flex justify-center">
+          <button class="px-6 py-2 md:px-10 md:py-3 border border-[#46100c] rounded-md
+                   bg-[linear-gradient(to_bottom,#a72a1e_0%,#5b1410_45%,#000000_100%)]
+                   shadow-[inset_0_0_8px_rgba(167,42,30,0.3),0_0_15px_rgba(167,42,30,0.6)]
+                   text-gray-300 font-serif text-[14px] md:text-[17px] tracking-[0.05em]
+                   transition-all duration-500 ease-out
+                   hover:scale-105 hover:brightness-110
+                   hover:shadow-[0_0_25px_rgba(167,42,30,0.7),inset_0_0_10px_rgba(167,42,30,0.4)]">
+            Become a Dark Pino Restaurant
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative pt-14 pb-6 bg-cover bg-center"
+    style="background-image:url('/assets/section/background/bg1.webp');">
+
+    <!-- overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/70 to-black/90 backdrop-blur-[2px]"></div>
+
+    <div class="relative z-10 max-w-[1200px] mx-auto px-6">
+
+      <!-- GRID -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-[#d4b06a]">
+
+        <!-- BRAND -->
+        <div class="text-center md:text-left space-y-3">
+
+          <h3 class="font-serif text-lg tracking-[0.35em] text-gold">
+            DARK PINO
+          </h3>
+
+          <p class="font-serif text-sm text-[#e7c98a]/80 leading-relaxed max-w-[320px] mx-auto md:mx-0">
+            Luxury Dining × Meme Coin. Connecting restaurants with the Web3
+            community through exclusive menu experiences and crypto rewards.
+          </p>
+
+          <!-- LINKS -->
+          <div class="flex flex-col items-center md:items-start gap-2">
+
+            <a href="https://darkpino.xyz"
+              class="font-serif inline-flex items-center gap-2 text-sm hover:text-yellow-600 transition">
+              <img src="/assets/icons/home.webp" class="w-4 h-4 opacity-80">
+              darkpino.xyz
+            </a>
+
+            <a href="mailto:darkpinosolana@gmail.com"
+              class="font-serif inline-flex items-center gap-2 text-sm hover:text-yellow-600 transition">
+              <img src="/assets/icons/email.webp" class="w-4 h-4 opacity-80">
+              Darkpinosolana@gmail.com
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="text-center">
+
+          <h4 class="font-serif text-sm tracking-[0.35em] mb-3 text-gold">
+            NAVIGATION
+          </h4>
+
+          <div class="flex flex-col gap-2 text-sm font-serif">
+
+            <a href="#restaurant-program" class="hover:text-yellow-600 transition">Program</a>
+            <a href="#dark-pino-menu" class="hover:text-yellow-600 transition">Menu</a>
+            <a href="#restaurant-benefits" class="hover:text-yellow-600 transition">Benefits</a>
+            <a href="#find-locations" class="hover:text-yellow-600 transition">Map</a>
+            <a href="#dpino" class="hover:text-yellow-600 transition">Swap $DPINO</a>
+            <a href="#partner" class="hover:text-yellow-600 transition">Partner</a>
+
+          </div>
+
+        </div>
+
+        <!-- CONNECT -->
+        <div class="text-center md:text-right">
+
+          <h4 class="font-serif text-sm tracking-[0.35em] mb-3 text-gold">
+            CONNECT
+          </h4>
+
+          <div class="flex flex-col gap-2 text-sm font-serif">
+            <!-- Twitter -->
+            <a href="https://x.com/DarkPinoCoin"
+              class="flex items-center justify-center md:justify-end gap-2 hover:text-yellow-600 transition"
+              target="_blank">
+              Twitter
+              <img src="/assets/icons/twitter.webp" class="w-5 h-5 opacity-80">
+            </a>
+
+            <!-- Telegram -->
+            <a href="https://t.me/darkpinocommunityportal"
+              class="flex items-center justify-center md:justify-end gap-2 hover:text-yellow-600 transition"
+              target="_blank">
+              Telegram
+              <img src="/assets/icons/telegram.webp" class="w-5 h-5 opacity-80">
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/darkpinocoin/"
+              class="flex items-center justify-center md:justify-end gap-2 hover:text-yellow-600 transition"
+              target="_blank">
+              Instagram
+              <img src="/assets/icons/instagram.webp" class="w-5 h-5 opacity-80">
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@darkpinocoin"
+              class="flex items-center justify-center md:justify-end gap-2 hover:text-yellow-600 transition"
+              target="_blank">
+              TikTok
+              <img src="/assets/icons/tik-tok.webp" class="w-5 h-5 opacity-80">
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@DarkPino"
+              class="flex items-center justify-center md:justify-end gap-2 hover:text-yellow-600 transition"
+              target="_blank">
+              YouTube
+              <img src="/assets/icons/youtube.webp" class="w-5 h-5 opacity-80">
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- DIVIDER -->
+      <div class="mt-8 h-[1px] bg-gradient-to-r from-transparent via-[#e7c98a]/50 to-transparent"></div>
+
+      <!-- COPYRIGHT -->
+      <div class="font-serif mt-4 text-center text-xs text-[#e7c98a]/60 tracking-wide">
+        © 2026 DarkPino. All Rights Reserved.
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
